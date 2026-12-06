@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中轴寻迹 · LED 大屏 (2752×688)</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #120d09;
+    }
+
+    /* 2752×688 的舞台，按窗口等比缩放居中；现场做到 1:1 全屏时 scale 正好为 1 */
+    #stage-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2752px;
+      height: 688px;
+      transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+      transform-origin: center center;
+    }
+
+    /* ?raw=1：左上角 1:1 摆放，供截图用 */
+    html[data-raw] #stage-wrap {
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+
+    iframe {
+      display: block;
+      width: 2752px;
+      height: 688px;
+      border: 0;
+      background: #f6ecd9;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <iframe id="app" title="中轴寻迹 LED 大屏"></iframe>
+  </div>
+  <script src="./js/led-boot.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "zhongzhou-demo",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "中轴寻迹 · 北京中轴线数字漫游课程 Demo",
+  "homepage": "https://taolegetao.github.io/zhongzhou-manxing/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taolegetao/zhongzhou-manxing.git"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "bump": "node scripts/bump.mjs",
+    "check-version": "node scripts/bump.mjs --check"
+  }
+}

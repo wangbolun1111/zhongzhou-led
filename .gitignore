@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local credentials / environment
+.env
+.env.*
+!.env.example
+
+# Temporary captures
+shots/
+qa-tools/
+
+# Local test harnesses / 临时裁图
+_test/
+_crop/
+
+# 源素材与字节码（不进发布）
+assets/source/
+__pycache__/
+*.pyc

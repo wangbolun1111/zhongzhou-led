@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "中轴寻迹 · LED 大屏",
+  "version": "2.4.0",
+  "description": "北京中轴线 LED 大屏版（2752×688），完全离线运行，点击图标全屏打开。",
+  "action": {
+    "default_title": "打开中轴寻迹大屏版"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
