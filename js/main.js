@@ -1,28 +1,28 @@
-import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.0';
+import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.1';
 
-import { POIS } from './data/pois.js?v=2.4.0';
+import { POIS } from './data/pois.js?v=2.4.1';
 
-import { COLLIDERS } from './data/colliders.js?v=2.4.0';
+import { COLLIDERS } from './data/colliders.js?v=2.4.1';
 
-import { CollisionWorld } from './core/collision.js?v=2.4.0';
+import { CollisionWorld } from './core/collision.js?v=2.4.1';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.4.0';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.4.1';
 
-import { AssetStore } from './core/assets.js?v=2.4.0';
+import { AssetStore } from './core/assets.js?v=2.4.1';
 
-import { Camera, clamp } from './core/camera.js?v=2.4.0';
+import { Camera, clamp } from './core/camera.js?v=2.4.1';
 
-import { InputController } from './core/input.js?v=2.4.0';
+import { InputController } from './core/input.js?v=2.4.1';
 
-import { Player } from './core/player.js?v=2.4.0';
+import { Player } from './core/player.js?v=2.4.1';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.0';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.1';
 
-import { SceneRenderer } from './render/scene.js?v=2.4.0';
+import { SceneRenderer } from './render/scene.js?v=2.4.1';
 
-import { buildAmbientBand } from './render/ambient.js?v=2.4.0';
+import { buildAmbientBand } from './render/ambient.js?v=2.4.1';
 
-import { UI } from './ui/ui.js?v=2.4.0';
+import { UI } from './ui/ui.js?v=2.4.1';
 
 
 
