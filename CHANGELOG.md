@@ -3,6 +3,14 @@
 本项目使用语义化版本：`vMAJOR.MINOR.PATCH`。  
 每次发布在 GitHub 上打 tag / Release，GitHub Pages 会随 `main` 分支自动更新。
 
+## v2.4.3 — 2026-12-06
+
+**修好扩展里「验门」「藻井旋锁」两个小游戏白屏。**
+
+- 根因：这两个小游戏的卡片 href 写的是目录（./yanmen/、./liu/），依赖服务器的
+  目录索引去找 index.html；而 chrome-extension:// 协议没有目录解析，直接 404。
+- 改成显式 ./yanmen/index.html、./liu/index.html，网页版与扩展版行为一致。
+
 ## v2.4.2 — 2026-12-06
 
 **修好 Chrome 扩展里大片内容不显示的问题。**

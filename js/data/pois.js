@@ -119,7 +119,7 @@ export const POIS = [
     bubble: { x: 518, y: 1133 },
     minigames: [
       {
-        href: './yanmen/',
+        href: './yanmen/index.html',
         label: '走进《验门》', title: '验门小游戏', cta: '开始挑战', art: 'puzzle',
         desc: '十二位来客走到门前，你决定谁走哪个门',
       },
@@ -250,7 +250,7 @@ export const POIS = [
     bubble: { x: 252, y: 1300 },
     minigames: [
       {
-        href: './liu/',
+        href: './liu/index.html',
         label: '走进《藻井旋锁》', title: '藻井旋锁', cta: '开始挑战', art: 'puzzle',
         desc: '六层榫卯，拨对六个数才开',
       },
