@@ -126,21 +126,45 @@ export class SceneRenderer {
   }
 
   drawSeam(layout, height) {
+    // 地图区与环境带之间的过渡：宽度拉大、透明度压低、多档渐变，
+    // 目标是"看不出来一条线"，而不是一道明显的亮带。
     const ctx = this.ctx;
-    const fadeWidth = 90;
     const { bandX, bandWidth } = layout;
+    const OUT = 260; // 外侧过渡宽度
+    const IN = 36;   // 地图内侧再羽化一点，去掉硬切边
 
-    const left = ctx.createLinearGradient(bandX - fadeWidth, 0, bandX, 0);
-    left.addColorStop(0, 'rgba(246, 236, 217, 0)');
-    left.addColorStop(1, 'rgba(246, 236, 217, 0.9)');
-    ctx.fillStyle = left;
-    ctx.fillRect(bandX - fadeWidth, 0, fadeWidth, height);
+    // 左外侧：从环境带向地图逐渐变实
+    const leftOuter = ctx.createLinearGradient(bandX - OUT, 0, bandX, 0);
+    leftOuter.addColorStop(0, 'rgba(246, 236, 217, 0)');
+    leftOuter.addColorStop(0.4, 'rgba(246, 236, 217, 0.10)');
+    leftOuter.addColorStop(0.7, 'rgba(246, 236, 217, 0.22)');
+    leftOuter.addColorStop(0.9, 'rgba(246, 236, 217, 0.32)');
+    leftOuter.addColorStop(1, 'rgba(246, 236, 217, 0.40)');
+    ctx.fillStyle = leftOuter;
+    ctx.fillRect(bandX - OUT, 0, OUT, height);
 
-    const right = ctx.createLinearGradient(bandX + bandWidth, 0, bandX + bandWidth + fadeWidth, 0);
-    right.addColorStop(0, 'rgba(246, 236, 217, 0.9)');
-    right.addColorStop(1, 'rgba(246, 236, 217, 0)');
-    ctx.fillStyle = right;
-    ctx.fillRect(bandX + bandWidth, 0, fadeWidth, height);
+    // 右外侧
+    const rightOuter = ctx.createLinearGradient(bandX + bandWidth, 0, bandX + bandWidth + OUT, 0);
+    rightOuter.addColorStop(0, 'rgba(246, 236, 217, 0.40)');
+    rightOuter.addColorStop(0.1, 'rgba(246, 236, 217, 0.32)');
+    rightOuter.addColorStop(0.3, 'rgba(246, 236, 217, 0.22)');
+    rightOuter.addColorStop(0.6, 'rgba(246, 236, 217, 0.10)');
+    rightOuter.addColorStop(1, 'rgba(246, 236, 217, 0)');
+    ctx.fillStyle = rightOuter;
+    ctx.fillRect(bandX + bandWidth, 0, OUT, height);
+
+    // 地图内侧极窄的一层羽化，抹掉硬边
+    const leftInner = ctx.createLinearGradient(bandX, 0, bandX + IN, 0);
+    leftInner.addColorStop(0, 'rgba(246, 236, 217, 0.30)');
+    leftInner.addColorStop(1, 'rgba(246, 236, 217, 0)');
+    ctx.fillStyle = leftInner;
+    ctx.fillRect(bandX, 0, IN, height);
+
+    const rightInner = ctx.createLinearGradient(bandX + bandWidth - IN, 0, bandX + bandWidth, 0);
+    rightInner.addColorStop(0, 'rgba(246, 236, 217, 0)');
+    rightInner.addColorStop(1, 'rgba(246, 236, 217, 0.30)');
+    ctx.fillStyle = rightInner;
+    ctx.fillRect(bandX + bandWidth - IN, 0, IN, height);
   }
 
   drawGroundAura(poi, camera, time) {
