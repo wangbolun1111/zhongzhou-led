@@ -9,7 +9,8 @@
       margin: 0;
       height: 100%;
       overflow: hidden;
-      background: #120d09;
+      /* 非 2752×688 的窗口会有留白，用和环境带一致的米色，避免出现黑边 */
+      background: radial-gradient(120% 140% at 50% 50%, #fbf4e6 0%, #f2e6d0 70%, #e9dcc4 100%);
     }
 
     /* 2752×688 的舞台，按窗口等比缩放居中；现场做到 1:1 全屏时 scale 正好为 1 */
