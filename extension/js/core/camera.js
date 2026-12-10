@@ -1,4 +1,4 @@
-import { WORLD } from '../config.js?v=2.5.2';
+import { WORLD } from '../config.js?v=2.5.3';
 
 /**
  * 世界坐标 → 屏幕坐标的唯一转换入口。
