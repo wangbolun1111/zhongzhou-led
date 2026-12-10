@@ -2980,7 +2980,8 @@ body.is-led .game-layer .game-frame {
 
 /* LED：小游戏面板两侧的环境带（由 main.js 动态绘制） */
 body.is-led .game-side {
-  position: absolute;
+  /* 用 fixed 锚到视口，游戏内滚动时两侧不会跟着动 */
+  position: fixed;
   z-index: 0;
   display: none;
   pointer-events: none;
@@ -2990,4 +2991,20 @@ body.is-led .game-bar,
 body.is-led .game-frame {
   position: relative;
   z-index: 1;
+}
+
+/* 游戏层不参与页面滚动，滚轮/触摸在层内消化 */
+.game-layer {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.game-frame {
+  overscroll-behavior: contain;
+}
+
+body.game-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }

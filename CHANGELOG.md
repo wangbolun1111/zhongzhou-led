@@ -3,6 +3,14 @@
 本项目使用语义化版本：`vMAJOR.MINOR.PATCH`。  
 每次发布在 GitHub 上打 tag / Release，GitHub Pages 会随 `main` 分支自动更新。
 
+## v2.4.5 — 2026-12-10
+
+**锁住页面滚动，两侧画面不再被带着动。**
+
+- LED 下游戏层的两侧环境带改为 position: fixed，锚到视口，游戏内滚动不会带着它移动；
+- 游戏层、iframe、html/ody 都加了 overscroll-behavior 约束，滚轮/触摸/回弹不再穿透到主页面；
+- ody.game-open 期间禁止滚动与触摸手势。
+
 ## v2.4.4 — 2026-12-10
 
 **打开小游戏 / 3D 页时，大屏两侧也保留环境带。**

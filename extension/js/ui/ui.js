@@ -1,5 +1,5 @@
-import { ATLAS_BADGES } from '../data/atlas.js?v=2.4.4';
-import { formatSavedAt } from '../core/progress.js?v=2.4.4';
+import { ATLAS_BADGES } from '../data/atlas.js?v=2.4.5';
+import { formatSavedAt } from '../core/progress.js?v=2.4.5';
 
 /**
  * 页面 UI：开始页、HUD、气泡、散页卡、答题、图鉴、设置、Toast。
