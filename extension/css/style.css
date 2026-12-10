@@ -2977,3 +2977,17 @@ body.is-led .game-layer .game-frame {
   border-radius: 0 0 12px 12px;
   box-shadow: 0 24px 60px rgba(40, 26, 14, 0.28);
 }
+
+/* LED：小游戏面板两侧的环境带（由 main.js 动态绘制） */
+body.is-led .game-side {
+  position: absolute;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+}
+
+body.is-led .game-bar,
+body.is-led .game-frame {
+  position: relative;
+  z-index: 1;
+}

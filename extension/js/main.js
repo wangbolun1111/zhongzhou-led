@@ -1,28 +1,28 @@
-import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.3';
+import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.4';
 
-import { POIS } from './data/pois.js?v=2.4.3';
+import { POIS } from './data/pois.js?v=2.4.4';
 
-import { COLLIDERS } from './data/colliders.js?v=2.4.3';
+import { COLLIDERS } from './data/colliders.js?v=2.4.4';
 
-import { CollisionWorld } from './core/collision.js?v=2.4.3';
+import { CollisionWorld } from './core/collision.js?v=2.4.4';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.4.3';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.4.4';
 
-import { AssetStore } from './core/assets.js?v=2.4.3';
+import { AssetStore } from './core/assets.js?v=2.4.4';
 
-import { Camera, clamp } from './core/camera.js?v=2.4.3';
+import { Camera, clamp } from './core/camera.js?v=2.4.4';
 
-import { InputController } from './core/input.js?v=2.4.3';
+import { InputController } from './core/input.js?v=2.4.4';
 
-import { Player } from './core/player.js?v=2.4.3';
+import { Player } from './core/player.js?v=2.4.4';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.3';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.4';
 
-import { SceneRenderer } from './render/scene.js?v=2.4.3';
+import { SceneRenderer } from './render/scene.js?v=2.4.4';
 
-import { buildAmbientBand } from './render/ambient.js?v=2.4.3';
+import { buildAmbientBand } from './render/ambient.js?v=2.4.4';
 
-import { UI } from './ui/ui.js?v=2.4.3';
+import { UI } from './ui/ui.js?v=2.4.4';
 
 
 
@@ -160,6 +160,8 @@ const DEBUG_COLLIDERS = new URLSearchParams(window.location.search).get('debug')
 const LED = new URLSearchParams(window.location.search).get('stage') === 'led';
 let ledLayout = null;
 let ambientLeft = null;
+
+const gameSides = { left: null, right: null };
 let ambientRight = null;
 let ledFit = 1;
 let ledOffset = { x: 0, y: 0 };
@@ -346,6 +348,8 @@ function resize() {
       ambientRight,
     };
 
+    syncGameSides();
+
     return;
   }
 
@@ -356,6 +360,116 @@ function resize() {
   const scale = clamp(width / VIEW.targetWorldWidth, VIEW.minScale, VIEW.maxScale);
 
   camera.resize(width, height, scale);
+
+}
+
+
+
+/* ---- LED：打开小游戏/3D 页时，两侧也铺上环境带 ---- */
+
+function ensureGameSides(layer) {
+
+  if (gameSides.left && layer.contains(gameSides.left)) return;
+
+  for (const side of ['left', 'right']) {
+
+    const canvas = document.createElement('canvas');
+
+    canvas.className = `game-side game-side--${side}`;
+
+    canvas.width = Math.round(STAGE.sideWidth);
+
+    canvas.height = Math.round(STAGE.height);
+
+    canvas.setAttribute('aria-hidden', 'true');
+
+    layer.appendChild(canvas);
+
+    gameSides[side] = canvas;
+
+  }
+
+}
+
+function syncGameSides() {
+
+  const layer = document.getElementById('gameLayer');
+
+  if (!layer) return;
+
+  const active = LED && !layer.hidden && ledLayout && (ambientLeft || ambientRight);
+
+  if (!active) {
+
+    for (const canvas of [gameSides.left, gameSides.right]) {
+
+      if (canvas) canvas.style.display = 'none';
+
+    }
+
+    return;
+
+  }
+
+  ensureGameSides(layer);
+
+  const fit = ledFit || 1;
+
+  const w = STAGE.sideWidth * fit;
+
+  const h = STAGE.height * fit;
+
+  const pairs = [
+
+    ['left', ambientLeft, ledOffset.x],
+
+    ['right', ambientRight, ledOffset.x + (STAGE.sideWidth + STAGE.mapWidth) * fit],
+
+  ];
+
+  for (const [side, source, x] of pairs) {
+
+    const canvas = gameSides[side];
+
+    if (!canvas) continue;
+
+    if (!source) { canvas.style.display = 'none'; continue; }
+
+    if (canvas.width !== source.width || canvas.height !== source.height) {
+
+      canvas.width = source.width;
+
+      canvas.height = source.height;
+
+    }
+
+    const ctx = canvas.getContext('2d');
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.drawImage(source, 0, 0);
+
+    canvas.style.display = 'block';
+
+    canvas.style.left = `${x}px`;
+
+    canvas.style.top = `${ledOffset.y}px`;
+
+    canvas.style.width = `${w}px`;
+
+    canvas.style.height = `${h}px`;
+
+  }
+
+}
+
+const gameLayerEl = document.getElementById('gameLayer');
+
+if (gameLayerEl) {
+
+  new MutationObserver(syncGameSides).observe(gameLayerEl, { attributes: true, attributeFilter: ['hidden'] });
+
+  syncGameSides();
 
 }
 
