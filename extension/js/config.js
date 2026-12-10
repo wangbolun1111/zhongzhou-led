@@ -2,8 +2,8 @@
  * 全局可调参数。换地图比例、行走速度、镜头松紧，都只需要动这里。
  */
 export const WORLD = {
-  width: 2752,
-  height: 688,
+  width: 2172,
+  height: 724,
 };
 
 export const VIEW = {
@@ -21,15 +21,15 @@ export const VIEW = {
 
 export const PLAYER = {
   /** 永定门外（南侧），城门整栋实心，起点放在墙外。 */
-  start: { x: 1377, y: 660 },
+  start: { x: 1087, y: 690 },
   speed: 240,
   /** 碰撞半径（世界像素）。人物绘制高 52，脚部占地约 26 宽。 */
   radius: 13,
   bounds: {
-    minX: 24,
-    maxX: 2728,
-    minY: 18,
-    maxY: 670,
+    minX: 20,
+    maxX: 2152,
+    minY: 14,
+    maxY: 706,
   },
   sprite: {
     src: './assets/character/hero.png',

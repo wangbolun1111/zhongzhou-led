@@ -1,28 +1,28 @@
-import { HIT_SLOP, LED_VIEW, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.5.1';
+import { HIT_SLOP, LED_VIEW, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.5.2';
 
-import { POIS } from './data/pois.js?v=2.5.1';
+import { POIS } from './data/pois.js?v=2.5.2';
 
-import { COLLIDERS } from './data/colliders.js?v=2.5.1';
+import { COLLIDERS } from './data/colliders.js?v=2.5.2';
 
-import { CollisionWorld } from './core/collision.js?v=2.5.1';
+import { CollisionWorld } from './core/collision.js?v=2.5.2';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.5.1';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.5.2';
 
-import { AssetStore } from './core/assets.js?v=2.5.1';
+import { AssetStore } from './core/assets.js?v=2.5.2';
 
-import { Camera, clamp } from './core/camera.js?v=2.5.1';
+import { Camera, clamp } from './core/camera.js?v=2.5.2';
 
-import { InputController } from './core/input.js?v=2.5.1';
+import { InputController } from './core/input.js?v=2.5.2';
 
-import { Player } from './core/player.js?v=2.5.1';
+import { Player } from './core/player.js?v=2.5.2';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.5.1';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.5.2';
 
-import { SceneRenderer } from './render/scene.js?v=2.5.1';
+import { SceneRenderer } from './render/scene.js?v=2.5.2';
 
-import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.5.1';
+import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.5.2';
 
-import { UI } from './ui/ui.js?v=2.5.1';
+import { UI } from './ui/ui.js?v=2.5.2';
 
 
 
@@ -351,7 +351,8 @@ function resize() {
 
     scene.setStage({ designW: STAGE.width, designH: STAGE.height, fit: ledFit, ox: ledOffset.x, oy: ledOffset.y });
 
-    camera.resize(WORLD.width, WORLD.height, LED_VIEW.zoom);
+    // 注意：viewWidth/Height 是屏幕像素，不是世界像素（否则气泡等按 1:1 换算会错位）
+    camera.resize(width, height, LED_VIEW.zoom);
 
     ledLayout = null;
 
