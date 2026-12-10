@@ -14,9 +14,9 @@ export const POIS = [
     accent: '#b34834',
     cover: './assets/covers/yongdingmen.jpg',
     coverPosition: 'center 56%',
-    hitbox: { x: 366, y: 1388, width: 306, height: 88 },
-    aura: { x: 519, y: 1496, rx: 150, ry: 22 },
-    bubble: { x: 519, y: 1374 },
+    hitbox: { x: 1318, y: 610, width: 120, height: 68 },
+    aura: { x: 1378, y: 652, rx: 96, ry: 16 },
+    bubble: { x: 1378, y: 600 },
     minigames: [
       {
         href: './games/yongdingmen/index.html',
@@ -64,9 +64,9 @@ export const POIS = [
     accent: '#2f6172',
     cover: './assets/covers/tiantan.jpg',
     coverPosition: 'center 52%',
-    hitbox: { x: 690, y: 1175, width: 160, height: 180 },
-    aura: { x: 770, y: 1377, rx: 110, ry: 22 },
-    bubble: { x: 770, y: 1163 },
+    hitbox: { x: 1455, y: 552, width: 76, height: 72 },
+    aura: { x: 1493, y: 596, rx: 62, ry: 14 },
+    bubble: { x: 1493, y: 542 },
     minigames: [
       {
         href: './games/echo.html',
@@ -114,9 +114,9 @@ export const POIS = [
     accent: '#b34834',
     cover: './assets/covers/zhengyangmen.jpg',
     coverPosition: 'center 52%',
-    hitbox: { x: 400, y: 1147, width: 237, height: 107 },
-    aura: { x: 518, y: 1268, rx: 110, ry: 18 },
-    bubble: { x: 518, y: 1133 },
+    hitbox: { x: 1330, y: 492, width: 100, height: 58 },
+    aura: { x: 1380, y: 540, rx: 80, ry: 14 },
+    bubble: { x: 1380, y: 482 },
     minigames: [
       {
         href: './yanmen/index.html',
@@ -164,9 +164,9 @@ export const POIS = [
     accent: '#a84431',
     cover: './assets/covers/gugong.jpg',
     coverPosition: 'center 50%',
-    hitbox: { x: 405, y: 425, width: 215, height: 120 },
-    aura: { x: 512, y: 567, rx: 130, ry: 24 },
-    bubble: { x: 512, y: 411 },
+    hitbox: { x: 1326, y: 196, width: 108, height: 98 },
+    aura: { x: 1380, y: 268, rx: 100, ry: 18 },
+    bubble: { x: 1380, y: 186 },
     tags: ['世界文化遗产', '明永乐建成', '前朝后寝'],
     lead:
       '故宫是明清两代皇家宫殿，旧称紫禁城，建成于明永乐十八年（1420 年），是世界上现存规模最大、保存最完整的古代木构宫殿群。',
@@ -202,9 +202,9 @@ export const POIS = [
     accent: '#8a5a2b',
     cover: './assets/covers/zhonggulou.jpg',
     coverPosition: 'center 42%',
-    hitbox: { x: 445, y: 15, width: 145, height: 235 },
-    aura: { x: 517, y: 272, rx: 130, ry: 22 },
-    bubble: { x: 517, y: 248 },
+    hitbox: { x: 1342, y: 10, width: 78, height: 62 },
+    aura: { x: 1381, y: 56, rx: 70, ry: 12 },
+    bubble: { x: 1381, y: 66 },
     minigame: {
       href: './games/dinggeng.html',
       label: '走进《定更》', title: '定更小游戏', cta: '开始挑战', art: 'puzzle',
@@ -245,9 +245,9 @@ export const POIS = [
     accent: '#3f7a55',
     cover: './assets/covers/xiannongtan.jpg',
     coverPosition: 'center 58%',
-    hitbox: { x: 150, y: 1314, width: 204, height: 95 },
-    aura: { x: 252, y: 1430, rx: 100, ry: 20 },
-    bubble: { x: 252, y: 1300 },
+    hitbox: { x: 1208, y: 576, width: 92, height: 58 },
+    aura: { x: 1254, y: 610, rx: 70, ry: 14 },
+    bubble: { x: 1254, y: 566 },
     minigames: [
       {
         href: './liu/index.html',
@@ -296,9 +296,9 @@ export const POIS = [
     accent: '#8a4a22',
     cover: './assets/covers/zhengyangmen.jpg',
     coverPosition: 'center 72%',
-    hitbox: { x: 414, y: 1260, width: 209, height: 118 },
-    aura: { x: 300, y: 1320, rx: 78, ry: 18 },
-    bubble: { x: 518, y: 1246 },
+    hitbox: { x: 1330, y: 552, width: 100, height: 54 },
+    aura: { x: 1380, y: 596, rx: 80, ry: 14 },
+    bubble: { x: 1380, y: 542 },
     minigames: [
       {
         href: './scenes/zhengyangmen-arrow.html', artSrc: './assets/ui/icons3d/jianlou.png',

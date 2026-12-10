@@ -2,34 +2,34 @@
  * 全局可调参数。换地图比例、行走速度、镜头松紧，都只需要动这里。
  */
 export const WORLD = {
-  width: 1024,
-  height: 1536,
+  width: 2752,
+  height: 688,
 };
 
 export const VIEW = {
   /** 手机竖屏上希望看到的地图宽度（世界像素）。数值越小，镜头越近。 */
-  targetWorldWidth: 430,
+  targetWorldWidth: 780,
   minScale: 0.82,
   maxScale: 1.8,
   /** 镜头略微看向人物前方（北方），让屏幕上方留出探索空间。 */
-  lookAheadY: -51,
+  lookAheadY: -34,
   /** 镜头跟随速度，越大越"跟手"。 */
   followLerp: 8.5,
   /** 人物距离建筑多近时，出现气泡提示。 */
-  proximity: 110,
+  proximity: 96,
 };
 
 export const PLAYER = {
   /** 永定门外（南侧），城门整栋实心，起点放在墙外。 */
-  start: { x: 512, y: 1496 },
-  speed: 132,
+  start: { x: 1377, y: 660 },
+  speed: 240,
   /** 碰撞半径（世界像素）。人物绘制高 52，脚部占地约 26 宽。 */
   radius: 13,
   bounds: {
-    minX: 140,
-    maxX: 890,
-    minY: 20,
-    maxY: 1520,
+    minX: 24,
+    maxX: 2728,
+    minY: 18,
+    maxY: 670,
   },
   sprite: {
     src: './assets/character/hero.png',
@@ -69,8 +69,7 @@ export const HIT_SLOP = 6;
 export const STAGE = {
   width: 2752,
   height: 688,
-  /** 中间地图区宽度（= 地图原始宽度，保证 1:1 不缩放） */
-  mapWidth: 1024,
-  /** 两侧延展带宽度 */
-  sideWidth: (2752 - 1024) / 2,
+  /** 整屏就是地图，没有中间/两侧之分 */
+  mapWidth: 2752,
+  sideWidth: 0,
 };

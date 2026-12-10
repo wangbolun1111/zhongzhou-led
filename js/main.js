@@ -1,28 +1,28 @@
-import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.7';
+import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.5.0';
 
-import { POIS } from './data/pois.js?v=2.4.7';
+import { POIS } from './data/pois.js?v=2.5.0';
 
-import { COLLIDERS } from './data/colliders.js?v=2.4.7';
+import { COLLIDERS } from './data/colliders.js?v=2.5.0';
 
-import { CollisionWorld } from './core/collision.js?v=2.4.7';
+import { CollisionWorld } from './core/collision.js?v=2.5.0';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.4.7';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.5.0';
 
-import { AssetStore } from './core/assets.js?v=2.4.7';
+import { AssetStore } from './core/assets.js?v=2.5.0';
 
-import { Camera, clamp } from './core/camera.js?v=2.4.7';
+import { Camera, clamp } from './core/camera.js?v=2.5.0';
 
-import { InputController } from './core/input.js?v=2.4.7';
+import { InputController } from './core/input.js?v=2.5.0';
 
-import { Player } from './core/player.js?v=2.4.7';
+import { Player } from './core/player.js?v=2.5.0';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.7';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.5.0';
 
-import { SceneRenderer } from './render/scene.js?v=2.4.7';
+import { SceneRenderer } from './render/scene.js?v=2.5.0';
 
-import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.4.7';
+import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.5.0';
 
-import { UI } from './ui/ui.js?v=2.4.7';
+import { UI } from './ui/ui.js?v=2.5.0';
 
 
 
@@ -253,7 +253,7 @@ async function boot() {
 
     const manifest = [
 
-      { id: 'map', src: './assets/map/base-map.jpg' },
+      { id: 'map', src: './assets/map/wide.jpg' },
 
       { id: 'hero', src: PLAYER.sprite.src },
 
@@ -290,32 +290,6 @@ async function boot() {
     });
 
 
-
-    if (LED) {
-
-      const art = await loadPlantArt();
-
-      const backdrop = await loadBackdrop();
-
-      if (backdrop) {
-
-        // 用整幅背景图切两侧：中间被实时地图盖住，两边直接用图
-        ambientLeft = buildBandFromImage(backdrop, 0, STAGE.sideWidth, STAGE.height, WORLD.height);
-
-        ambientRight = buildBandFromImage(backdrop,
-          STAGE.sideWidth + STAGE.mapWidth, STAGE.sideWidth, STAGE.height, WORLD.height);
-
-        usesBackdrop = true;
-
-      } else {
-
-        ambientLeft = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 20261203);
-
-        ambientRight = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 77123);
-
-      }
-
-    }
 
     resize();
 
@@ -367,8 +341,7 @@ function resize() {
 
   if (LED) {
 
-    // 整幅 2752x688 等比缩放居中；相机只负责中间 1024x688 的地图区
-    // 只缩小不放大：屏幕比 2752×688 大时保持 1:1，避免画面被拉大糊掉
+    // 整屏就是地图：按 2752×688 等比缩放居中，镜头直接对准整个世界
     ledFit = Math.min(1, Math.min(width / STAGE.width, height / STAGE.height));
 
     ledOffset = {
@@ -378,16 +351,9 @@ function resize() {
 
     scene.setStage({ designW: STAGE.width, designH: STAGE.height, fit: ledFit, ox: ledOffset.x, oy: ledOffset.y });
 
-    camera.resize(STAGE.mapWidth, STAGE.height, 1);
+    camera.resize(WORLD.width, WORLD.height, 1);
 
-    ledLayout = {
-      bandX: STAGE.sideWidth,
-      bandWidth: STAGE.mapWidth,
-      ambientLeft,
-      ambientRight,
-    };
-
-    syncGameSides();
+    ledLayout = null;
 
     return;
   }
@@ -396,7 +362,10 @@ function resize() {
 
   ledLayout = null;
 
-  const scale = clamp(width / VIEW.targetWorldWidth, VIEW.minScale, VIEW.maxScale);
+  // 世界是 4:1 的横幅，竖屏时按"铺满"取景，避免上下露白
+  const cover = Math.max(width / WORLD.width, height / WORLD.height);
+
+  const scale = clamp(Math.max(width / VIEW.targetWorldWidth, cover), VIEW.minScale, VIEW.maxScale);
 
   camera.resize(width, height, scale);
 
