@@ -160,3 +160,49 @@ export function buildAmbientBand(art, width, height, seed = 1) {
 
   return canvas;
 }
+
+/**
+ * 用一张整幅背景图切出两侧环境带。
+ * 同一张图既要覆盖整屏（2752×688），又要能跟着地图上下滚，
+ * 所以不足的高度用垂直镜像补足，接缝处天然连续。
+ *
+ * @param {HTMLImageElement} image 已经按设计尺寸缩好的整幅背景
+ * @param {number} srcX   在设计坐标（2752 宽）里的起始 x
+ * @param {number} width  带的宽度（设计像素）
+ * @param {number} height 一屏高度（设计像素）
+ * @param {number} worldH 世界高度，用来补足可滚动范围
+ */
+export function buildBandFromImage(image, srcX, width, height, worldH = height) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width));
+  canvas.height = Math.max(1, Math.round(worldH));
+  const ctx = canvas.getContext('2d');
+
+  const designW = image.naturalWidth || image.width;
+  const designH = image.naturalHeight || image.height;
+  const scaleX = designW / 2752;
+
+  const sx = srcX * scaleX;
+  const sw = width * scaleX;
+
+  ctx.drawImage(image, sx, 0, sw, designH, 0, 0, canvas.width, height);
+
+  // 垂直交替（正/反）平铺补足到世界高度，接缝处天然连续
+  let y = height;
+  let flip = true;
+  while (y < worldH) {
+    ctx.save();
+    if (flip) {
+      ctx.translate(0, y + height);
+      ctx.scale(1, -1);
+    } else {
+      ctx.translate(0, y);
+    }
+    ctx.drawImage(image, sx, 0, sw, designH, 0, 0, canvas.width, height);
+    ctx.restore();
+    y += height;
+    flip = !flip;
+  }
+
+  return canvas;
+}

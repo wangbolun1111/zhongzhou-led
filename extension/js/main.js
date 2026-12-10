@@ -1,28 +1,28 @@
-import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.6';
+import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.7';
 
-import { POIS } from './data/pois.js?v=2.4.6';
+import { POIS } from './data/pois.js?v=2.4.7';
 
-import { COLLIDERS } from './data/colliders.js?v=2.4.6';
+import { COLLIDERS } from './data/colliders.js?v=2.4.7';
 
-import { CollisionWorld } from './core/collision.js?v=2.4.6';
+import { CollisionWorld } from './core/collision.js?v=2.4.7';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.4.6';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.4.7';
 
-import { AssetStore } from './core/assets.js?v=2.4.6';
+import { AssetStore } from './core/assets.js?v=2.4.7';
 
-import { Camera, clamp } from './core/camera.js?v=2.4.6';
+import { Camera, clamp } from './core/camera.js?v=2.4.7';
 
-import { InputController } from './core/input.js?v=2.4.6';
+import { InputController } from './core/input.js?v=2.4.7';
 
-import { Player } from './core/player.js?v=2.4.6';
+import { Player } from './core/player.js?v=2.4.7';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.6';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.7';
 
-import { SceneRenderer } from './render/scene.js?v=2.4.6';
+import { SceneRenderer } from './render/scene.js?v=2.4.7';
 
-import { buildAmbientBand } from './render/ambient.js?v=2.4.6';
+import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.4.7';
 
-import { UI } from './ui/ui.js?v=2.4.6';
+import { UI } from './ui/ui.js?v=2.4.7';
 
 
 
@@ -163,6 +163,8 @@ let ambientLeft = null;
 
 const gameSides = { left: null, right: null };
 let ambientRight = null;
+
+let usesBackdrop = false;
 let ledFit = 1;
 let ledOffset = { x: 0, y: 0 };
 
@@ -184,6 +186,27 @@ boot();
 
 
 
+
+/** 整幅背景图：有就用它切两侧，没有就退回程序化植被。 */
+async function loadBackdrop() {
+
+  try {
+
+    const image = new Image();
+
+    image.src = './assets/ui/led-bg.jpg';
+
+    await image.decode();
+
+    return image;
+
+  } catch {
+
+    return null;
+
+  }
+
+}
 
 /** LED 模式专用：加载植物素材（手机端不会加载这 2MB）。 */
 async function loadPlantArt() {
@@ -272,9 +295,25 @@ async function boot() {
 
       const art = await loadPlantArt();
 
-      ambientLeft = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 20261203);
+      const backdrop = await loadBackdrop();
 
-      ambientRight = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 77123);
+      if (backdrop) {
+
+        // 用整幅背景图切两侧：中间被实时地图盖住，两边直接用图
+        ambientLeft = buildBandFromImage(backdrop, 0, STAGE.sideWidth, STAGE.height, WORLD.height);
+
+        ambientRight = buildBandFromImage(backdrop,
+          STAGE.sideWidth + STAGE.mapWidth, STAGE.sideWidth, STAGE.height, WORLD.height);
+
+        usesBackdrop = true;
+
+      } else {
+
+        ambientLeft = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 20261203);
+
+        ambientRight = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 77123);
+
+      }
 
     }
 

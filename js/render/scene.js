@@ -100,8 +100,12 @@ export class SceneRenderer {
       this.drawWorld({ camera, player, nearPois, debugWorld, time });
       ctx.restore();
 
-      // 把地图边缘镜像到两侧，做真正无缝的延伸（替代之前那道渐变分界线）
-      this.drawEdgeBleed(layout, camera, designH);
+      // 用整幅背景图时不画镜像延伸：图本身和地图是同一套画风，边缘已经连续
+      if (!layout.usesBackdrop) {
+
+        this.drawEdgeBleed(layout, camera, designH);
+
+      }
     } else {
       ctx.save();
       ctx.translate(width / 2, height / 2);
