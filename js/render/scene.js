@@ -71,26 +71,37 @@ export class SceneRenderer {
 
     if (layout) {
       // LED：先铺两侧环境带，再裁剪出中间地图区
-      if (layout.ambientLeft) ctx.drawImage(layout.ambientLeft, 0, 0);
+      // 环境带按世界高度生成，这里按相机 y 取一屏窗口 —— 和地图 1:1 同步滚动
+      const designH = this.stage ? this.stage.designH : height;
+      const viewH = designH;
+      const bandTop = (src) => Math.max(0, Math.min(camera.y - viewH / 2, src.height - viewH));
+
+      if (layout.ambientLeft) {
+        ctx.drawImage(layout.ambientLeft,
+          0, bandTop(layout.ambientLeft), layout.ambientLeft.width, viewH,
+          0, 0, layout.bandX, viewH);
+      }
       if (layout.ambientRight) {
         const x = layout.bandX + layout.bandWidth;
-        ctx.drawImage(layout.ambientRight, x, 0);
+        ctx.drawImage(layout.ambientRight,
+          0, bandTop(layout.ambientRight), layout.ambientRight.width, viewH,
+          x, 0, layout.bandX, viewH);
       }
 
       ctx.save();
       ctx.beginPath();
-      ctx.rect(layout.bandX, 0, layout.bandWidth, this.stage ? this.stage.designH : height);
+      ctx.rect(layout.bandX, 0, layout.bandWidth, designH);
       ctx.clip();
 
-      ctx.translate(layout.bandX + layout.bandWidth / 2, (this.stage ? this.stage.designH : height) / 2);
+      ctx.translate(layout.bandX + layout.bandWidth / 2, designH / 2);
       ctx.scale(camera.scale, camera.scale);
       ctx.translate(-camera.x, -camera.y);
 
       this.drawWorld({ camera, player, nearPois, debugWorld, time });
       ctx.restore();
 
-      // 地图区与延展带的接缝：一层柔光过渡
-      this.drawSeam(layout, this.stage ? this.stage.designH : height);
+      // 把地图边缘镜像到两侧，做真正无缝的延伸（替代之前那道渐变分界线）
+      this.drawEdgeBleed(layout, camera, designH);
     } else {
       ctx.save();
       ctx.translate(width / 2, height / 2);
@@ -123,6 +134,87 @@ export class SceneRenderer {
     const entities = [{ y: player.y, draw: () => this.drawPlayer(player) }];
     entities.sort((a, b) => a.y - b.y);
     for (const entity of entities) entity.draw();
+  }
+
+
+  /**
+   * 把中间地图贴图的最外侧一条镜像到环境带上，并按距离淡出。
+   * 这样两侧是地图内容的直接延续，看不出分界线。
+   */
+  drawEdgeBleed(layout, camera, designH) {
+
+    const STRIP = 150;
+    const ctx = this.ctx;
+    const stage = this.stage;
+    const scale = this.dpr * (stage ? stage.fit : 1);
+    const ox = stage ? stage.ox : 0;
+    const oy = stage ? stage.oy : 0;
+
+    if (!this.bleed) {
+
+      this.bleed = document.createElement('canvas');
+
+    }
+
+    if (this.bleed.width !== STRIP || this.bleed.height !== Math.round(designH)) {
+
+      this.bleed.width = STRIP;
+
+      this.bleed.height = Math.round(designH);
+
+    }
+
+    const bctx = this.bleed.getContext('2d');
+    const srcW = Math.round(STRIP * scale);
+    const srcH = Math.round(designH * scale);
+
+    const pass = (srcX, dstDesignX) => {
+
+      bctx.setTransform(1, 0, 0, 1, 0, 0);
+      bctx.clearRect(0, 0, STRIP, designH);
+      bctx.save();
+      bctx.translate(STRIP, 0);
+      bctx.scale(-1, 1);
+      bctx.drawImage(this.canvas, srcX, oy, srcW, srcH, 0, 0, STRIP, designH);
+      bctx.restore();
+
+      // 靠地图那侧保留，离得越远越透明
+      bctx.globalCompositeOperation = 'destination-in';
+      const g = bctx.createLinearGradient(STRIP, 0, 0, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0.62)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.34)');
+      g.addColorStop(0.8, 'rgba(0,0,0,0.12)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = g;
+      bctx.fillRect(0, 0, STRIP, designH);
+      bctx.globalCompositeOperation = 'source-over';
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      // 轻微模糊，把镜像的"对称感"化开，读起来像自然的植被延续
+      ctx.filter = `blur(${Math.max(3, Math.round(6 * scale))}px)`;
+      ctx.drawImage(this.bleed, 0, 0, STRIP, designH,
+        ox + dstDesignX * scale, oy, STRIP * scale, designH * scale);
+      ctx.filter = 'none';
+    };
+
+    // 左侧：取地图最左一条，镜像后贴到带的右缘
+    pass(Math.round(ox + layout.bandX * scale), layout.bandX - STRIP);
+
+    // 右侧：取地图最右一条，镜像后贴到带的左缘
+    pass(Math.round(ox + (layout.bandX + layout.bandWidth - STRIP) * scale),
+      layout.bandX + layout.bandWidth);
+
+    if (stage) {
+
+      const { fit, ox: o, oy: p } = stage;
+      ctx.setTransform(this.dpr * fit, 0, 0, this.dpr * fit, this.dpr * o, this.dpr * p);
+
+    } else {
+
+      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+    }
+
   }
 
   drawSeam(layout, height) {

@@ -1,28 +1,28 @@
-import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.5';
+import { HIT_SLOP, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.4.6';
 
-import { POIS } from './data/pois.js?v=2.4.5';
+import { POIS } from './data/pois.js?v=2.4.6';
 
-import { COLLIDERS } from './data/colliders.js?v=2.4.5';
+import { COLLIDERS } from './data/colliders.js?v=2.4.6';
 
-import { CollisionWorld } from './core/collision.js?v=2.4.5';
+import { CollisionWorld } from './core/collision.js?v=2.4.6';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.4.5';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.4.6';
 
-import { AssetStore } from './core/assets.js?v=2.4.5';
+import { AssetStore } from './core/assets.js?v=2.4.6';
 
-import { Camera, clamp } from './core/camera.js?v=2.4.5';
+import { Camera, clamp } from './core/camera.js?v=2.4.6';
 
-import { InputController } from './core/input.js?v=2.4.5';
+import { InputController } from './core/input.js?v=2.4.6';
 
-import { Player } from './core/player.js?v=2.4.5';
+import { Player } from './core/player.js?v=2.4.6';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.5';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.4.6';
 
-import { SceneRenderer } from './render/scene.js?v=2.4.5';
+import { SceneRenderer } from './render/scene.js?v=2.4.6';
 
-import { buildAmbientBand } from './render/ambient.js?v=2.4.5';
+import { buildAmbientBand } from './render/ambient.js?v=2.4.6';
 
-import { UI } from './ui/ui.js?v=2.4.5';
+import { UI } from './ui/ui.js?v=2.4.6';
 
 
 
@@ -272,9 +272,9 @@ async function boot() {
 
       const art = await loadPlantArt();
 
-      ambientLeft = buildAmbientBand(art, STAGE.sideWidth, STAGE.height, 20261203);
+      ambientLeft = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 20261203);
 
-      ambientRight = buildAmbientBand(art, STAGE.sideWidth, STAGE.height, 77123);
+      ambientRight = buildAmbientBand(art, STAGE.sideWidth, WORLD.height, 77123);
 
     }
 
@@ -447,7 +447,12 @@ function syncGameSides() {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.drawImage(source, 0, 0);
+    // 与主画面同一套取窗：按相机 y 截取一屏，保证和地图同步
+    const viewH = STAGE.height;
+
+    const bandY = Math.max(0, Math.min(camera.y - viewH / 2, source.height - viewH));
+
+    ctx.drawImage(source, 0, bandY, source.width, viewH, 0, 0, canvas.width, canvas.height);
 
     canvas.style.display = 'block';
 
