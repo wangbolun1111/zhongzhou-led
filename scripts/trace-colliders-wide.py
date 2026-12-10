@@ -27,13 +27,24 @@ PREVIEW = os.path.join(ROOT, "_crop", "mask-preview-wide.png")
 
 # id, 名称, x, y, w, h, 门洞(x0, x1) 或 None
 BUILDINGS = [
-    ("zhonggulou", "钟鼓楼", 1030, 2, 128, 96, None),
-    ("gugong", "故宫", 1005, 185, 170, 130, None),
-    ("zhengyangmen", "正阳门城楼", 1018, 528, 158, 82, (1072, 1122)),
-    ("jianlou", "正阳门箭楼", 1022, 590, 148, 72, (1072, 1122)),
-    ("yongdingmen", "永定门", 1018, 650, 158, 72, (1072, 1122)),
-    ("tiantan", "天坛", 1160, 582, 142, 104, None),
-    ("xiannongtan", "先农坛", 866, 606, 138, 76, None),
+    ("zhonggulou", "钟鼓楼", 1046, 4, 100, 80, None),
+    ("jingshan", "景山亭", 1048, 80, 90, 58, None),
+    ("wanchunting", "万春亭", 1054, 162, 68, 56, None),
+    ("taihedian", "太和殿", 1020, 214, 138, 74, None),
+    ("baohedian", "保和殿", 1014, 282, 146, 46, None),
+    ("wumen", "午门", 1012, 322, 150, 48, None),
+    ("tiananmen", "天安门", 1010, 358, 156, 46, None),
+    ("jinianbei", "人民英雄纪念碑", 1048, 410, 88, 70, None),
+    ("zhongdian", "中央殿堂", 1046, 464, 126, 46, None),
+    ("zuotang", "西配殿", 884, 462, 86, 48, None),
+    ("youtang", "东配殿", 1180, 462, 116, 48, None),
+    ("zhengyangmen", "正阳门城楼", 1034, 512, 114, 78, (1072, 1122)),
+    ("jianlou", "正阳门箭楼", 1040, 586, 104, 62, (1072, 1122)),
+    ("yongdingmen", "永定门", 1042, 644, 100, 80, (1072, 1122)),
+    ("tiantan", "天坛", 1188, 584, 78, 68, None),
+    ("xiannongtan", "先农坛", 880, 612, 116, 62, None),
+    ("taimiao", "太庙", 890, 294, 86, 58, None),
+    ("shejitan", "社稷坛", 1194, 294, 86, 58, None),
 ]
 
 PAD = 3
