@@ -66,6 +66,11 @@ export const HIT_SLOP = 6;
  * 屏幕 5.2m x 1.3m / 2752 x 688 px / 点距 1.86mm，宽高比 4:1。
  * 中间 1024px 恰好等于地图宽度，世界像素与屏幕像素 1:1，两侧各 864px 做环境延展。
  */
+export const LED_VIEW = {
+  /** 大屏镜头缩放：>1 时可视区小于世界，人物走动画面会跟着平移 */
+  zoom: 1.6,
+};
+
 export const STAGE = {
   width: 2752,
   height: 688,
