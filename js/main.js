@@ -1,28 +1,28 @@
-import { HIT_SLOP, LED_VIEW, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.5.5';
+import { HIT_SLOP, LED_VIEW, PLAYER, STAGE, VIEW, WORLD } from './config.js?v=2.5.6';
 
-import { POIS } from './data/pois.js?v=2.5.5';
+import { POIS } from './data/pois.js?v=2.5.6';
 
-import { COLLIDERS } from './data/colliders.js?v=2.5.5';
+import { COLLIDERS } from './data/colliders.js?v=2.5.6';
 
-import { CollisionWorld } from './core/collision.js?v=2.5.5';
+import { CollisionWorld } from './core/collision.js?v=2.5.6';
 
-import { ATLAS_BADGES } from './data/atlas.js?v=2.5.5';
+import { ATLAS_BADGES } from './data/atlas.js?v=2.5.6';
 
-import { AssetStore } from './core/assets.js?v=2.5.5';
+import { AssetStore } from './core/assets.js?v=2.5.6';
 
-import { Camera, clamp } from './core/camera.js?v=2.5.5';
+import { Camera, clamp } from './core/camera.js?v=2.5.6';
 
-import { InputController } from './core/input.js?v=2.5.5';
+import { InputController } from './core/input.js?v=2.5.6';
 
-import { Player } from './core/player.js?v=2.5.5';
+import { Player } from './core/player.js?v=2.5.6';
 
-import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.5.5';
+import { formatSavedAt, loadProgress, loadSlots, saveProgress, saveSlot } from './core/progress.js?v=2.5.6';
 
-import { SceneRenderer } from './render/scene.js?v=2.5.5';
+import { SceneRenderer } from './render/scene.js?v=2.5.6';
 
-import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.5.5';
+import { buildAmbientBand, buildBandFromImage } from './render/ambient.js?v=2.5.6';
 
-import { UI } from './ui/ui.js?v=2.5.5';
+import { UI } from './ui/ui.js?v=2.5.6';
 
 
 
@@ -406,72 +406,34 @@ function syncGameSides() {
 
   if (!layer) return;
 
-  const active = LED && !layer.hidden && ledLayout && (ambientLeft || ambientRight);
+  const active = LED && !layer.hidden && elements.canvas.width > 0;
 
   if (!active) {
 
-    for (const canvas of [gameSides.left, gameSides.right]) {
+    layer.style.backgroundImage = '';
 
-      if (canvas) canvas.style.display = 'none';
-
-    }
+    layer.style.backgroundSize = '';
 
     return;
 
   }
 
-  ensureGameSides(layer);
+  // 用当前画面做背景，位置和主画面完全一致；游戏打开时人物静止，快照足够
+  try {
 
-  const fit = ledFit || 1;
+    const snapshot = elements.canvas.toDataURL('image/jpeg', 0.9);
 
-  const w = STAGE.sideWidth * fit;
+    layer.style.backgroundImage = `url(${snapshot})`;
 
-  const h = STAGE.height * fit;
+    layer.style.backgroundSize = '100% 100%';
 
-  const pairs = [
+    layer.style.backgroundPosition = 'center';
 
-    ['left', ambientLeft, ledOffset.x],
+    layer.style.backgroundRepeat = 'no-repeat';
 
-    ['right', ambientRight, ledOffset.x + (STAGE.sideWidth + STAGE.mapWidth) * fit],
+  } catch {
 
-  ];
-
-  for (const [side, source, x] of pairs) {
-
-    const canvas = gameSides[side];
-
-    if (!canvas) continue;
-
-    if (!source) { canvas.style.display = 'none'; continue; }
-
-    if (canvas.width !== source.width || canvas.height !== source.height) {
-
-      canvas.width = source.width;
-
-      canvas.height = source.height;
-
-    }
-
-    const ctx = canvas.getContext('2d');
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // 与主画面同一套取窗：按相机 y 截取一屏，保证和地图同步
-    const viewH = STAGE.height;
-
-    const bandY = Math.max(0, Math.min(camera.y - viewH / 2, source.height - viewH));
-
-    ctx.drawImage(source, 0, bandY, source.width, viewH, 0, 0, canvas.width, canvas.height);
-
-    canvas.style.display = 'block';
-
-    canvas.style.left = `${x}px`;
-
-    canvas.style.top = `${ledOffset.y}px`;
-
-    canvas.style.width = `${w}px`;
-
-    canvas.style.height = `${h}px`;
+    layer.style.backgroundImage = '';
 
   }
 
