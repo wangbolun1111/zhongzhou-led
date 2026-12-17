@@ -34,8 +34,6 @@ BUILDINGS = [
     ("baohedian", "保和殿", 1968, 364, 158, 58, None),
     ("wumen", "午门", 1968, 418, 158, 52, None),
     ("tiananmen", "天安门", 1960, 468, 174, 62, None),
-    ("jinianbei", "人民英雄纪念碑", 1996, 556, 102, 100, None),
-    ("zhongdian", "中央殿堂", 1960, 656, 178, 80, None),
     ("zuotang", "西配殿", 1756, 652, 132, 78, None),
     ("youtang", "东配殿", 2150, 652, 152, 78, None),
     ("zhengyangmen", "正阳门城楼", 1974, 736, 144, 104, None),
