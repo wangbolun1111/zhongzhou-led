@@ -3,6 +3,8 @@
 本项目使用语义化版本：`vMAJOR.MINOR.PATCH`。  
 每次发布在 GitHub 上打 tag / Release，GitHub Pages 会随 `main` 分支自动更新。
 
+> 2026-12-17：README 里指向旧仓库（taolegetao）的链接已改为本仓库，并补了 LED 大屏版说明。
+
 ## v2.5.6 — 2026-12-10
 
 **小游戏打开时，两侧显示地图本身。**
