@@ -22,7 +22,7 @@ export const VIEW = {
 export const PLAYER = {
   /** 永定门外（南侧），城门整栋实心，起点放在墙外。 */
   start: { x: 985, y: 686 },
-  speed: 240,
+  speed: 120,
   /** 碰撞半径（世界像素）。人物绘制高 52，脚部占地约 26 宽。 */
   radius: 13,
   bounds: {
