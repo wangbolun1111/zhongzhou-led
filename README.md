@@ -6,17 +6,28 @@
 
 ---
 
+## 0. LED 大屏版
+
+大屏演示入口：<https://wangbolun1111.github.io/zhongzhou-led/led.html>
+
+- 版式 2752×688（5.2m×1.3m，P1.86），整屏一张手绘地图，镜头跟随人物平移；
+- 18 栋建筑有碰撞体积，城门与本体全部实心；
+- 小游戏 / 3D 页打开时两侧保留地图本身，面板居中 1024×644；
+- Chrome 扩展离线版：`extension/` 目录，`chrome://extensions` 加载已解压扩展即可。
+
+---
+
 ## 1. 立即体验
 
 ### GitHub Pages（固定地址）
 
-**https://taolegetao.github.io/zhongzhou-manxing/**
+**https://wangbolun1111.github.io/zhongzhou-led/**
 
 ![扫码即玩](./qr-public.png)
 
 - 手机相机 / 微信扫一扫直接打开，无需登录。
 - 由 GitHub Pages 托管，**电脑关机也能访问**；每次更新 `main` 分支后自动重新发布。
-- 代码仓库：<https://github.com/taolegetao/zhongzhou-manxing>
+- 代码仓库：<https://github.com/wangbolun1111/zhongzhou-led>
 
 ### 同一 Wi-Fi 的本地入口（课堂备用）
 
@@ -314,8 +325,8 @@ entities.sort((a, b) => a.y - b.y);
 
 ### 仓库与 Pages 配置
 
-- 仓库：<https://github.com/taolegetao/zhongzhou-manxing>
-- Pages：<https://taolegetao.github.io/zhongzhou-manxing/>
+- 仓库：<https://github.com/wangbolun1111/zhongzhou-led>
+- Pages：<https://wangbolun1111.github.io/zhongzhou-led/>
 - 发布方式：**GitHub Pages 直接发布 `main` 分支根目录**，没有构建步骤，也不需要额外的部署 Action。
 - 仓库根目录的 `.nojekyll` 让 Pages 跳过 Jekyll；`.github/workflows/static-check.yml` 在每次 push 时做 JS 语法和关键素材检查。
 
